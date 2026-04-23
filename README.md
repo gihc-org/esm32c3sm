@@ -12,10 +12,17 @@ Blinker den indbyggede blå LED på ESP32-C3 Super Mini. Skrevet i Rust med [esp
 
 - [Rust](https://rustup.rs/) med nightly toolchain
 - [espflash](https://github.com/esp-rs/espflash) 4.x
+- C-linker (`cc`) — del af `build-essential` på Ubuntu/Debian
+- Seriel port-adgang — brugeren skal være i `dialout`-gruppen
 
 ## Installation
 
 ```bash
+# Systemafhængigheder (Ubuntu/Debian)
+sudo apt install build-essential
+sudo usermod -a -G dialout $USER   # log ud og ind igen bagefter
+
+# Rust toolchain
 rustup toolchain install nightly
 rustup target add riscv32imc-unknown-none-elf --toolchain nightly
 cargo install espflash

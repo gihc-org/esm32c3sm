@@ -31,6 +31,16 @@ Periferienheder tilgås via `esp_hal::init()` som returnerer en `Peripherals`-st
 
 `app_desc.x` (linker script) placerer `.flash.appdesc` sektionen lige efter `.text_dummy`, som ender præcis på `0x3C000020`. `build.rs` tilføjer projektmappen til linkerens søgesti og aktiverer scriptet.
 
+## Systemafhængigheder (Ubuntu/Debian — ny installation)
+
+```bash
+sudo apt install build-essential              # C-linker krævet af Rust build scripts
+sudo usermod -a -G dialout $USER             # seriel port-adgang til /dev/ttyACM0
+cargo install espflash                        # flash-værktøj
+```
+
+Log ud og ind igen efter `usermod` for at gruppeskiftet træder i kraft.
+
 ## Kendte faldgruber (esp-hal 0.22 + espflash 4.x)
 
 | Problem | Symptom | Løsning |

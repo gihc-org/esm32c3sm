@@ -25,6 +25,6 @@ fn main() -> ! {
     // `loop` i Rust = uendelig løkke (der er ingen OS til at afslutte programmet)
     loop {
         led.toggle();                  // Skift LED tænd/sluk
-        delay.delay_millis(500u32);    // Vent 500 millisekunder
+        delay.delay_millis(250u32);    // Vent 250 millisekunder
     }
 }

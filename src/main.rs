@@ -28,7 +28,7 @@ fn main() -> ! {
 
     // En timer styrer PWM-frekvensen. 5 kHz er hurtig nok til at
     // undgå synligt flimmer og langsom nok til præcis duty-cycle.
-    let mut timer0 = ledc.get_timer::<LowSpeed>(timer::Number::Timer0);
+    let mut timer0 = ledc.timer::<LowSpeed>(timer::Number::Timer0);
     timer0
         .configure(timer::config::Config {
             duty: timer::config::Duty::Duty8Bit, // 256 trin (2^8)
@@ -39,7 +39,7 @@ fn main() -> ! {
 
     // En kanal kobler en timer til en konkret GPIO-pin.
     // duty_pct = startværdi i procent (0–100).
-    let mut channel0 = ledc.get_channel(channel::Number::Channel0, peripherals.GPIO8);
+    let mut channel0 = ledc.channel(channel::Number::Channel0, peripherals.GPIO8);
     channel0
         .configure(channel::config::Config {
             timer: &timer0,
